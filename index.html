@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoPartes Premium - Refacciones de Calidad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #f39c12;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #f39c12;
+        }
+
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=1200&h=600&fit=crop');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 8rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+        }
+
+        .cta-button {
+            background: #f39c12;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #1a1a2e;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .product-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #1a1a2e;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            color: #f39c12;
+            font-weight: bold;
+        }
+
+        .features {
+            background: white;
+            padding: 4rem 2rem;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+            transition: background 0.3s;
+        }
+
+        .feature-card:hover {
+            background: #f5f5f5;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: #1a1a2e;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        /* Chatbot Styles */
+        .chatbot-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+
+        .chatbot-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+        }
+
+        .chatbot-button:hover {
+            transform: scale(1.1);
+        }
+
+        .chatbot-button svg {
+            width: 30px;
+            height: 30px;
+            fill: white;
+        }
+
+        .chatbot-window {
+            position: fixed;
+            bottom: 90px;
+            right: 20px;
+            width: 380px;
+            height: 550px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .chatbot-window.active {
+            display: flex;
+        }
+
+        .chatbot-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-header h3 {
+            margin: 0;
+        }
+
+        .close-chat {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            padding: 1rem;
+            overflow-y: auto;
+            background: #f5f5f5;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 0.8rem;
+            border-radius: 10px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .message.bot {
+            background: white;
+            margin-right: auto;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .message.user {
+            background: #f39c12;
+            color: white;
+            margin-left: auto;
+        }
+
+        .chatbot-input {
+            display: flex;
+            padding: 1rem;
+            background: white;
+            border-top: 1px solid #ddd;
+        }
+
+        .chatbot-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 25px;
+            outline: none;
+        }
+
+        .chatbot-input button {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            margin-left: 0.5rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .chatbot-input button:hover {
+            background: #e67e22;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .chatbot-window {
+                width: 90%;
+                right: 5%;
+                left: 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">AutoPartes Premium</div>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="inicio">
+        <h1>Refacciones de Alta Calidad</h1>
+        <p>Las mejores piezas automotrices para tu vehículo</p>
+        <a href="#productos" class="cta-button">Ver Catálogo</a>
+    </section>
+
+    <div class="container" id="productos">
+        <h2 class="section-title">Nuestros Productos</h2>
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1625047509168-a7026f36de04?w=400&h=300&fit=crop" alt="Frenos de disco" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Frenos de Disco</h3>
+                    <p class="product-description">Frenos de alto rendimiento para una frenada segura y eficiente</p>
+                    <p class="product-price">$1,299</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400&h=300&fit=crop" alt="Motor" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Motores Reconstruidos</h3>
+                    <p class="product-description">Motores certificados con garantía extendida</p>
+                    <p class="product-price">$45,999</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop" alt="Suspensión" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Sistema de Suspensión</h3>
+                    <p class="product-description">Amortiguadores y componentes para máximo confort</p>
+                    <p class="product-price">$2,899</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?w=400&h=300&fit=crop" alt="Batería" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Baterías Premium</h3>
+                    <p class="product-description">Baterías de larga duración con tecnología AGM</p>
+                    <p class="product-price">$1,899</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?w=400&h=300&fit=crop" alt="Aceite" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Aceites Sintéticos</h3>
+                    <p class="product-description">Lubricantes de máxima protección para tu motor</p>
+                    <p class="product-price">$599</p>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="https://images.unsplash.com/photo-1605732562742-3023a888e56e?w=400&h=300&fit=crop" alt="Filtros" class="product-image">
+                <div class="product-info">
+                    <h3 class="product-title">Filtros de Aire</h3>
+                    <p class="product-description">Filtros de alto flujo para mejor rendimiento</p>
+                    <p class="product-price">$349</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="features" id="servicios">
+        <h2 class="section-title">¿Por Qué Elegirnos?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">✓</div>
+                <h3>Garantía Extendida</h3>
+                <p>Todas nuestras refacciones incluyen garantía de fábrica</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🚚</div>
+                <h3>Envío Rápido</h3>
+                <p>Entrega en 24-48 horas en toda la república</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💰</div>
+                <h3>Mejores Precios</h3>
+                <p>Precios competitivos sin sacrificar calidad</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👨‍🔧</div>
+                <h3>Asesoría Expert</h3>
+                <p>Personal capacitado para ayudarte a elegir</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <p>&copy; 2025 AutoPartes Premium. Todos los derechos reservados.</p>
+        <p>Toluca, México | Tel: (722) 123-4567 | Email: contacto@autopartes.com</p>
+    </footer>
+
+    <!-- Chatbot -->
+    <div class="chatbot-container">
+        <button class="chatbot-button" onclick="toggleChat()">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 2C6.48 2 2 6.48 2 12c0 1.54.36 3 .97 4.29L2 22l5.71-.97C9 21.64 10.46 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.42 0-2.77-.35-3.95-.96L4 20l.96-4.05C4.35 14.77 4 13.42 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/>
+            </svg>
+        </button>
+
+        <div class="chatbot-window" id="chatWindow">
+            <div class="chatbot-header">
+                <h3>Asistente Virtual</h3>
+                <button class="close-chat" onclick="toggleChat()">×</button>
+            </div>
+            <div class="chatbot-messages" id="chatMessages">
+                <div class="message bot">
+                    ¡Hola! Bienvenido a AutoPartes Premium. ¿En qué puedo ayudarte hoy?
+                </div>
+            </div>
+            <div class="chatbot-input">
+                <input type="text" id="userInput" placeholder="Escribe tu mensaje..." onkeypress="handleKeyPress(event)">
+                <button onclick="sendMessage()">Enviar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function toggleChat() {
+            const chatWindow = document.getElementById('chatWindow');
+            chatWindow.classList.toggle('active');
+            if (chatWindow.classList.contains('active')) {
+                document.getElementById('userInput').focus();
+            }
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendMessage();
+            }
+        }
+
+        // CONFIGURACIÓN: Cambia esta URL por tu webhook de n8n
+        const WEBHOOK_URL = 'http://localhost:5678/webhook/d66feaf4-1075-441f-a1b6-0c68165299d8/chat';
+        const USE_DEMO_MODE = true; // Cambia a false cuando el webhook esté listo
+
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+
+            const messagesContainer = document.getElementById('chatMessages');
+            
+            const userMessage = document.createElement('div');
+            userMessage.className = 'message user';
+            userMessage.textContent = message;
+            messagesContainer.appendChild(userMessage);
+            
+            input.value = '';
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            // Mostrar indicador de "escribiendo..."
+            const typingIndicator = document.createElement('div');
+            typingIndicator.className = 'message bot';
+            typingIndicator.id = 'typing';
+            typingIndicator.textContent = '...';
+            messagesContainer.appendChild(typingIndicator);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+
+            if (USE_DEMO_MODE) {
+                // Modo demo con respuestas simuladas
+                setTimeout(() => {
+                    document.getElementById('typing')?.remove();
+                    const botMessage = document.createElement('div');
+                    botMessage.className = 'message bot';
+                    botMessage.textContent = getDemoResponse(message);
+                    messagesContainer.appendChild(botMessage);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }, 1000);
+                return;
+            }
+
+            try {
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 10000); // 10 segundos timeout
+
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: message,
+                        timestamp: new Date().toISOString(),
+                        sessionId: getSessionId()
+                    }),
+                    signal: controller.signal
+                });
+
+                clearTimeout(timeoutId);
+                document.getElementById('typing')?.remove();
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const data = await response.json();
+                
+                const botMessage = document.createElement('div');
+                botMessage.className = 'message bot';
+                botMessage.textContent = data.response || data.message || 'Gracias por tu mensaje. Un asesor te contactará pronto.';
+                messagesContainer.appendChild(botMessage);
+                
+            } catch (error) {
+                document.getElementById('typing')?.remove();
+                const errorMessage = document.createElement('div');
+                errorMessage.className = 'message bot';
+                
+                if (error.name === 'AbortError') {
+                    errorMessage.textContent = '⏱️ La solicitud tardó demasiado. Por favor intenta de nuevo.';
+                } else {
+                    errorMessage.textContent = '❌ No puedo conectarme al servidor. Por favor llámanos al (722) 123-4567 o intenta más tarde.';
+                    console.error('Error de conexión:', error);
+                }
+                
+                messagesContainer.appendChild(errorMessage);
+            }
+            
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function getDemoResponse(message) {
+            const msg = message.toLowerCase();
+            
+            if (msg.includes('precio') || msg.includes('costo') || msg.includes('cuanto')) {
+                return '💰 Nuestros precios varían según la refacción. Por ejemplo: Frenos desde $1,299, Baterías desde $1,899. ¿Qué pieza necesitas?';
+            } else if (msg.includes('envio') || msg.includes('envío') || msg.includes('entrega')) {
+                return '🚚 Hacemos envíos a toda la república en 24-48 horas. El costo varía según tu ubicación. ¿A dónde necesitas el envío?';
+            } else if (msg.includes('garantia') || msg.includes('garantía')) {
+                return '✅ Todas nuestras refacciones tienen garantía de fábrica. El período varía según el producto (6 meses a 2 años).';
+            } else if (msg.includes('horario') || msg.includes('abierto')) {
+                return '🕒 Estamos abiertos de Lunes a Viernes 9:00 AM - 7:00 PM, Sábados 9:00 AM - 3:00 PM';
+            } else if (msg.includes('ubicacion') || msg.includes('ubicación') || msg.includes('direccion') || msg.includes('dirección')) {
+                return '📍 Nos ubicamos en Toluca, México. Puedes llamarnos al (722) 123-4567 para la dirección exacta.';
+            } else if (msg.includes('hola') || msg.includes('buenos') || msg.includes('buenas')) {
+                return '¡Hola! 👋 ¿En qué puedo ayudarte? Tenemos refacciones de alta calidad: frenos, motores, suspensión, baterías y más.';
+            } else {
+                return 'Gracias por tu mensaje. ¿Necesitas información sobre precios, envíos, garantías o alguna refacción en particular?';
+            }
+        }
+
+        function getSessionId() {
+            let sessionId = sessionStorage.getItem('chatSessionId');
+            if (!sessionId) {
+                sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                sessionStorage.setItem('chatSessionId', sessionId);
+            }
+            return sessionId;
+        }
+    </script>
+</body>
+</html>
